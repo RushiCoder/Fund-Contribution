@@ -1,0 +1,24 @@
+{
+  "name": "stripe-pay-ex-1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "netlify deploy --prod"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.0.3",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.1",
+    "netlify-cli": "^17.22.1",
+    "netlify-lambda": "^2.0.16",
+    "razorpay": "^2.8.6",
+    "serverless-http": "^3.2.0"
+  }
+}

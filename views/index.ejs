@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Fund Contribution System</title>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+	<script src="https://kit.fontawesome.com/7a4b62b0a4.js" crossorigin="anonymous"></script>
+</head>
+
+<style>
+	@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  line-height: 1.4;
+  font-weight: 300;
+  font-family: "Roboto", sans-serif;
+  scroll-behavior: smooth;
+  background-color: whitesmoke;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  transition: 0.2s ease-in-out;
+}
+button:hover {
+  opacity: 0.8;
+  transition: 0.2s ease-in-out;
+}
+/* Navigation */
+
+nav {
+  box-shadow: 5px 5px 5px rgba(1, 1, 1, 0.05);
+  position: sticky;
+  top: 0;
+  margin-bottom: 32px;
+  background: white;
+  padding: 10px;
+  z-index: 50;
+}
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.bar_icon {
+  font-size: 32px;
+}
+
+/* Hero Section */
+/* .hero {
+  height: 50vh;
+} */
+
+
+.tag {
+  background-color: #149f39;
+  padding: 5px 10px;
+  color: white;
+  align-self: flex-start;
+}
+
+.hero_content h1 {
+  font-size: 72px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+.explore_btn {
+  background: #ffc066;
+  align-self: flex-start;
+}
+
+/* Features Section */
+.features {
+  margin-top: 100px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+.feature {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  transition: 0.2s ease-in-out;
+}
+.feature img {
+  width: 72px;
+}
+.feature:hover {
+  transition: 0.2s ease-in-out;
+  box-shadow: 5px 5px 5px rgba(1, 1, 1, 0.05);
+}
+.divider {
+  border: 1px solid #ccc;
+  margin: 20px 0;
+}
+
+/* Menu Section */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  margin: 50px 0;
+  align-items: center;
+}
+.menu .tag {
+  align-self: center;
+}
+
+.grid-image {
+  border-radius: 10px;
+  transition: 0.2s ease-in-out;
+  width: 100%;
+  height: 100%;
+}
+.grid-image:hover {
+  transform: scale(1.05);
+  transition: 0.2s ease-in-out;
+}
+.grid {
+  display: grid;
+  gap: 10px;
+  grid-template-areas:
+    "I1 I1 I2 I3"
+    "I1 I1 I2 I7"
+    "I4 I5 I6 I7";
+}
+
+.item1 {
+  grid-area: I1;
+}
+.item2 {
+  grid-area: I2;
+}
+.item3 {
+  grid-area: I3;
+}
+.item4 {
+  grid-area: I4;
+}
+.item5 {
+  grid-area: I5;
+}
+.item6 {
+  grid-area: I6;
+}
+.item7 {
+  grid-area: I7;
+}
+
+/* Footer Section */
+
+footer {
+  background-color: #fff0db;
+}
+.link_lists h3 {
+  margin-bottom: 10px;
+  color: gray;
+}
+.link_lists ul {
+  list-style: none;
+}
+.link_lists ul li {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.news_letter h3 {
+  margin-bottom: 10px;
+  color: gray;
+}
+.news_letter input {
+  padding: 5px 40px;
+  margin-bottom: 10px;
+}
+.footer_container {
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+.icon_container {
+  display: flex;
+  gap: 15px;
+  font-size: 32px;
+}
+@media (max-width: 786px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero_image {
+    display: flex;
+    justify-content: center;
+  }
+  .hero_image img {
+    width: 80%;
+  }
+  .hero_content {
+	
+    gap: 10px;
+
+    padding: 0 20px;
+  }
+  .hero_content h1 {
+    font-size: 32px;
+  }
+  .features {
+    flex-direction: column;
+  }
+  .feature {
+    flex-direction: column;
+  }
+  .grid {
+    padding: 10px;
+  }
+  .grid-image {
+    border-radius: 0px;
+  }
+  .footer_container {
+    flex-direction: column;
+  } 
+}
+
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  transition: 0.3s;
+  width: 25%;
+  border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+
+.card:hover {
+  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+.container1 {
+  padding: 35px 16px;
+}
+
+.fund {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 50px;
+	position: relative;
+	bottom: 9px;
+}
+
+/* .hero_content {
+	display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+} */
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Adjust as needed */
+}
+
+.ngo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.contri {
+	background-color: #3948e5; 
+	color: white; 
+	padding: 14px 24px; 
+	border: none; 
+	cursor: pointer; 
+	border-radius: 5px; 
+	font-size: 18px; 
+	text-decoration: none;
+}
+
+.logout {
+	background-color: #3948e5; 
+	color: white; 
+	padding: 8px 8px; 
+	border: none; 
+	cursor: pointer; 
+	border-radius: 5px; 
+	font-size: 15px;
+	text-decoration: none;
+	position: relative;
+	left: 86%;
+	bottom: 20px;
+}
+  
+</style>
+
+<body>
+	<nav>
+		<div class="navigation container">
+		  <div class="logo_container">
+			<img src="https://cdnb.artstation.com/p/assets/images/images/060/813/745/large/satyam-sharma-foundation.jpg?1679386186" width="100px" alt="logo" />
+
+			<h2 style="position: relative; left: 310px; bottom: 50px; font-size: 40px; font-family: Georgia, 'Times New Roman', Times, serif;">Fund Contribution System</h2>
+		  </div>
+		  <a href="#Donate" class="contri">Contribute Now</a>
+		</div>
+	  </nav>
+
+	  <!-- Hero Section -->
+	  <div class="container">
+		<h1 class="fund">Empower Giving</h1>
+		<h3 class="ngo">We focuses on helping impoverished communities by providing essential services like food, shelter, and healthcare. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; offer education and skills training to empower individuals to break the cycle of poverty. <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Through our programs, we aim to uplift and support those in need, <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; creating a brighter future for all.</h3>
+		<br>
+		<div class="hero">
+		  <div class="hero_content">
+
+			<div class="card-container" class="card">
+				<img src="https://i.huffpost.com/gen/1871228/images/o-POVERTY-facebook.jpg" alt="Avatar" style="width: 100%">
+				<div class="container1">
+					
+					<h2>Contribute Please</h2>
+					<!-- <h2 id="Donate">Rs. 500</p> -->
+						<!-- <div class="quantity">
+							
+						</div> -->
+					<form class="pay-form">
+						<input type="hidden" name="name" value="Shoes">
+						<button class="btn minus-btn" type="button">-</button>
+							<input type="text" name="amount" id="quantityInput" value="1">
+							<button class="btn plus-btn" type="button">+</button>
+						<!-- <input type="hidden" name="amount"  value="500"> -->
+						<input type="hidden" name="description" value="Contribution Successful">
+						<input style="background-color: #3948e5; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; font-size: 15px;" type="submit" value="Donate Now">
+					</form>
+				</div>
+			  </div>
+<br><br>
+			<div  class="card-container" class="card">
+				<img src="https://ichef.bbci.co.uk/news/1024/media/images/59211000/jpg/_59211553_59211551.jpg" alt="Avatar" style="width: 100%">
+				<div class="container1">
+					
+					<h2>Contribute Please</h2>
+					
+					<form class="pay-form">
+						<input type="hidden" name="name" value="Shoes">
+						<button class="btn minus-btn" type="button">-</button>
+							<input type="text" name="amount" id="quantityInput" value="1">
+							<button class="btn plus-btn" type="button">+</button>
+						<!-- <input type="hidden" name="amount"  value="500"> -->
+						<input type="hidden" name="description" value="Contribution Successful">
+						<input style="background-color: #3948e5; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; font-size: 15px;" type="submit" value="Donate Now">
+					</form>
+				</div>
+			  </div>
+
+			  <br><br>
+			<div  class="card-container" class="card">
+				<img src="https://www.americamagazine.org/sites/default/files/main_image/islamabadpoor.jpg" alt="Avatar" style="width: 100%">
+				<div class="container1">
+					
+					<h2>Contribute Please</h2>
+					<h2>Rs. 1000</h2>
+					<form class="pay-form">
+						<input type="hidden" name="name" value="Shoes">
+						<input type="hidden" name="amount" value="1000">
+						<input type="hidden" name="description" value="Contribution Successful">
+						<input style="background-color: #3948e5; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; font-size: 15px;" type="submit" value="Donate Now">
+					</form>
+				</div>
+			  </div>
+
+			  <br><br>
+			  <div class="card-container" class="card" >
+				  <img src="https://static01.nyt.com/images/2014/07/10/world/asia/10iht-letter10-india/10iht-letter10-india-master1050.jpg"  alt="Avatar" style="width: 100%">
+				  <div class="container1">
+					  
+					  <h2>Contribute Please</h2>
+					  <h2>Rs. 10,000</h2>
+					  <form class="pay-form">
+						  <input type="hidden" name="name" value="Shoes">
+						  <input type="hidden" name="amount" value="10000">
+						  <input type="hidden" name="description" value="Contribution Successful">
+						  <input style="background-color: #3948e5; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; font-size: 15px;" type="submit" value="Donate Now">
+					  </form>
+				  </div>
+				</div>
+			
+		  </div>
+		</div>
+		
+		<div class="divider"></div>
+		<div class="menu">
+		  
+		  <h2>We empowers the less fortunate through sustainable initiatives, providing vital resources, education, <br> and opportunities for a brighter future. Together, we strive to break the cycle of poverty and foster <br> self-reliance, building a compassionate society where every individual thrives.</h2>
+  
+		  <div class="grid">
+			<div class="item1">
+			  <img
+				class="grid-image"
+				src="https://images.theconversation.com/files/176637/original/file-20170703-12293-q4jgj9.jpg?ixlib=rb-1.1.0&rect=57%2C402%2C5359%2C2601&q=45&auto=format&w=1356&h=668&fit=crop"
+				alt="image 1"
+			  />
+			</div>
+			<div class="item2">
+			  <img
+				class="grid-image"
+				src="https://wol.iza.org/uploads/news/3RCZyVz0z.jpg"
+				alt="image 2"
+			  />
+			</div>
+			<div class="item3">
+			  <img
+				class="grid-image"
+				src="https://upload.wikimedia.org/wikipedia/commons/8/82/Poor_woman_in_Parambikkulam,_India.jpg"
+				alt="image 3"
+			  />
+			</div>
+			<div class="item4">
+			  <img
+				class="grid-image"
+				src="https://www.americamagazine.org/sites/default/files/main_image/20170316T1124-575-CNS-LENT-HELP-HOMELESS.jpg"
+				alt="image 4"
+			  />
+			</div>
+			<div class="item5">
+			  <img
+				class="grid-image"
+				src="https://images.indianexpress.com/2018/09/m_id_387660_poverty-759.jpg"
+				alt="image 5"
+			  />
+			</div>
+			<div class="item6">
+			  <img
+				class="grid-image"
+				src="https://cms.qz.com/wp-content/uploads/2017/06/india-poverty.jpg?quality=75&strip=all&w=410&h=232"
+				alt="image 6"
+			  />
+			</div>
+			<div class="item7">
+			  <img
+				class="grid-image"
+				src="https://assets.irinnews.org/s3fs-public/images/200708083.jpg"
+				alt="image 7"
+			  />
+			</div>
+		  </div>
+		</div>
+	  </div>
+
+	  <footer>
+		<div class="footer_container container">
+		  
+		  <div class="link_lists">
+			<h3>Ashutosh Kalaskar</h3>
+			<ul>
+			  <li>ashutoshkalaskar2004@gmail.com</li>
+			  <li>+91 9307124087</li>
+			</ul>
+		  </div>
+		  <div class="link_lists">
+			<h3>Rohit Kalaskar</h3>
+			<ul>
+			  <li>rohitkalaskar08@gmail.com</li>
+			  <li>+91 7719830846</li>
+			</ul>
+		  </div>
+		  <div class="link_lists">
+			<h3>Rohan Murkute</h3>
+			<ul>
+			  <li>rohanmurkute111@gmail.com</li>
+			  <li>+91 9011495941</li>
+			</ul>
+		  </div>
+		  <div class="link_lists">
+			<h3>Rushikesh Chinholkar</h3>
+			<ul>
+			  <li>rushikeshchincholkar33@gmail.com</li>
+			  <li>+91 7249437169</li>
+			</ul>
+		  </div>
+		  
+			
+		  </div>
+		  <a href="/logout" class="logout">logout</a>
+		</div>
+		
+	  </footer>
+	
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const quantityInput = document.getElementById("quantityInput");
+        const minusBtn = document.querySelector(".minus-btn");
+        const plusBtn = document.querySelector(".plus-btn");
+
+        // Add event listener to plus button
+        plusBtn.addEventListener("click", function() {
+            // Increase value by 1
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        // Add event listener to minus button
+        minusBtn.addEventListener("click", function() {
+            // Decrease value by 1 if value is greater than 1
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+    });
+</script>
+<script>
+
+var sidemenu = document.getElementById("sidemenu");
+
+function openmenu() {
+  sidemenu.style.right = "0";
+}
+
+function closemenu() {
+sidemenu.style.right = "-200px";
+}
+
+</script>
+</html>
+
+<!--Inside index.html -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+
+$(document).ready(function(){
+	$('.pay-form').submit(function(e){
+		e.preventDefault();
+
+		var formData = $(this).serialize();
+
+		$.ajax({
+			url:"/createOrder",
+			type:"POST",
+			data: formData,
+			success:function(res){
+				if(res.success){
+					var options = {
+						"key": ""+res.key_id+"",
+						"amount": ""+res.amount+"",
+						"currency": "INR",
+						// "name": ""+res.product_name+"",
+						"description": ""+res.description+"",
+						"image": "https://dummyimage.com/600x400/000/fff",
+						"order_id": ""+res.order_id+"",
+						"handler": function (response){
+							alert("Payment Succeeded");
+							// window.open("/","_self")
+						},
+						"prefill": {
+							"contact":""+res.contact+"",
+							"name": ""+res.name+"",
+							"email": ""+res.email+""
+						},
+						"notes" : {
+							"description":""+res.description+""
+						},
+						"theme": {
+							"color": "#2300a3"
+						}
+					};
+					var razorpayObject = new Razorpay(options);
+					razorpayObject.on('payment.failed', function (response){
+							alert("Payment Failed");
+					});
+					razorpayObject.open();
+				}
+				else{
+					alert(res.msg);
+				}
+			}
+		})
+
+	});
+});
+
+</script>
