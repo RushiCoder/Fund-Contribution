@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const connect = mongoose.connect("mongodb+srv://rushikeshchincholkar33:fGS74ujkkrybAW26@cluster0.kjzttsq.mongodb.net/");
+const connect = mongoose.connect("mongodb+srv://rushikeshchincholkar33:***********cluster0.kjztsq.mongodb.net/");
 
 //check database connected or not
 connect.then(() => {
